@@ -50,5 +50,14 @@ begin
   end loop;
 end $$;
 
+
+-- Grant the authenticated role the SQL privileges needed by the client SDK;
+-- RLS above still limits these privileges to registered administrators.
+grant select, insert, update, delete on table
+  public.categories, public.suppliers, public.products, public.customers,
+  public.orders, public.order_items, public.stock_movements
+  to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 -- No anonymous/public write policy is created. Only UUIDs listed in
 -- public.admin_users can read or change business records.
