@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import type { Session } from "@supabase/supabase-js";
 import { createBrowserClient } from "@supabase/ssr";
 import {
   AlertTriangle, Boxes, ClipboardList, Truck, Users, LayoutDashboard,
@@ -28,7 +29,7 @@ const money = (value: number) => new Intl.NumberFormat("fr-TN", { style: "curren
 const date = (value: string) => new Date(value).toLocaleDateString("fr-TN");
 
 export default function AdminPage() {
-  const [session, setSession] = useState<any>(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [checking, setChecking] = useState(true);
   const [tab, setTab] = useState<Tab>("overview");
   const [products, setProducts] = useState<Product[]>([]);
